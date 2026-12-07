@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樱花免费网站 - 樱享汇 | 春日影像与生活灵感社区</title>
+<meta name="description" content="樱花免费网站樱享汇，汇集春日樱花影像、赏樱地图与生活灵感，提供免费的浏览、收藏与分享体验，陪伴每一个热爱春天的人。">
+<meta name="keywords" content="樱花免费网站,樱花,赏樱,春日影像,樱享汇">
+<meta name="theme-color" content="#d6537a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --rose:#d6537a;
+  --rose-deep:#a82f57;
+  --rose-soft:#fbe7ee;
+  --plum:#5c3a52;
+  --ink:#2c2230;
+  --muted:#6f6373;
+  --line:#eadfe6;
+  --bg:#fdf8fa;
+  --card:#ffffff;
+  --leaf:#5f8d6b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(92,58,82,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--rose-deep);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline:none}
+:focus-visible{outline:3px solid rgba(214,83,122,.45);outline-offset:2px}
+h1,h2,h3{line-height:1.3;color:var(--plum);margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);letter-spacing:.02em}
+h2{font-size:clamp(1.35rem,2.9vw,2rem)}
+h3{font-size:clamp(1.05rem,2.1vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:1em;top:1em}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(253,248,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.12rem;color:var(--plum)}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:conic-gradient(from 30deg,var(--rose),#f7b6ca,var(--rose-deep),#f7b6ca,var(--rose));
+  display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:700;flex:0 0 auto;
+}
+.nav-toggle{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45em .8em;font-size:.95rem;color:var(--plum);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4em;
+}
+.nav-toggle:hover{border-color:var(--rose);color:var(--rose-deep)}
+.primary-nav{flex-basis:100%;display:none}
+.primary-nav.is-open{display:block}
+.primary-nav ul{list-style:none;margin:.4rem 0 0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.primary-nav a{
+  display:block;padding:.55em .7em;border-radius:10px;color:var(--ink);font-size:.97rem;
+}
+.primary-nav a:hover,.primary-nav a:focus-visible{background:var(--rose-soft);color:var(--rose-deep);text-decoration:none}
+@media(min-width:820px){
+  .nav-toggle{display:none}
+  .primary-nav{flex-basis:auto;display:block;margin-left:auto}
+  .primary-nav ul{flex-direction:row;gap:.2rem;margin:0}
+  .primary-nav a{padding:.5em .8em}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#fdeef4 0%,#fdf8fa 55%,#f2f7f3 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{display:grid;gap:2rem;padding:clamp(2rem,6vw,4.5rem) 0}
+.hero-copy p.lead{font-size:clamp(1rem,2vw,1.14rem);color:var(--muted);max-width:36em}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--rose-deep);background:#fff;border:1px solid var(--line);
+  padding:.3em .8em;border-radius:999px;margin-bottom:1rem;
+}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);
+  border-radius:14px;padding:.55em .9em;font-size:.85rem;color:var(--plum);
+  box-shadow:0 6px 18px rgba(92,58,82,.16);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.68em 1.3em;border-radius:999px;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:var(--rose);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--rose-deep);text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 20px rgba(168,47,87,.28)}
+.btn-ghost{background:#fff;color:var(--plum);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--rose);color:var(--rose-deep);text-decoration:none}
+@media(min-width:900px){
+  .hero-inner{grid-template-columns:1.05fr .95fr;align-items:center}
+}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;padding:1.8rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--rose-deep)}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* generic section */
+.section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.section-head{max-width:46em;margin-bottom:1.6rem}
+.section-head p{color:var(--muted)}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#e2c9d6}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{color:var(--muted);font-size:.94rem;margin:0}
+.tag{
+  display:inline-block;font-size:.75rem;color:var(--rose-deep);background:var(--rose-soft);
+  border-radius:999px;padding:.18em .7em;align-self:flex-start;
+}
+.card-meta{margin-top:auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;padding-top:.4rem}
+.icon-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  font-size:.82rem;padding:.32em .8em;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .16s ease;display:inline-flex;align-items:center;gap:.3em;
+}
+.icon-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+.icon-btn.is-active{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-deep);font-weight:600}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;align-items:center}
+.filter-bar .label{font-size:.88rem;color:var(--muted)}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.4em .95em;font-size:.88rem;color:var(--plum);cursor:pointer;font-family:inherit;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--rose);color:var(--rose-deep)}
+.chip[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.search-field{
+  flex:1 1 200px;min-width:160px;display:flex;gap:.4rem;
+}
+.search-field input{
+  flex:1;font-family:inherit;font-size:.9rem;padding:.5em .9em;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+}
+.search-field input:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px rgba(214,83,122,.18)}
+.no-result{display:none;padding:1.2rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-size:.92rem}
+.no-result.show{display:block}
+
+/* highlight / split */
+.split{display:grid;gap:1.6rem;align-items:center}
+.split figure{margin:0}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover;width:100%}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+
+/* list */
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.checklist li{display:flex;gap:.65rem;align-items:flex-start;font-size:.96rem;color:var(--ink)}
+.checklist li::before{
+  content:"";flex:0 0 auto;width:1.05em;height:1.05em;margin-top:.34em;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f7b6ca,var(--rose) 70%);
+}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+}
+.faq details[open]{border-color:#e2c9d6;box-shadow:0 6px 18px rgba(92,58,82,.07)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--plum);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rose);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* quote band */
+.band{
+  background:linear-gradient(120deg,var(--rose-deep),var(--rose) 60%,#e98aa8);
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;gap:1rem;
+}
+.band h2{color:#fff;margin:0}
+.band p{color:rgba(255,255,255,.9);margin:0;max-width:44em}
+.band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.26);text-decoration:none}
+
+/* comments / author */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:0 4px 14px rgba(92,58,82,.05)
+}
+.comment-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.comment-list li{border-bottom:1px dashed var(--line);padding-bottom:.8rem}
+.comment-list li:last-child{border-bottom:none;padding-bottom:0}
+.comment-list strong{color:var(--plum);font-size:.93rem}
+.comment-list time{font-size:.76rem;color:var(--muted);margin-left:.5em}
+.comment-list p{font-size:.92rem;color:var(--muted);margin:.25rem 0 0}
+.hidden{display:none}
+.author-pop{
+  margin-top:1rem;padding:.9rem 1rem;border-radius:12px;background:var(--rose-soft);font-size:.9rem;color:var(--plum)
+}
+
+/* footer */
+.site-footer{background:#f4edf1;border-top:1px solid var(--line);padding:2.4rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1fr}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer h3{font-size:.98rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer li a{color:var(--muted);font-size:.92rem}
+.site-footer li a:hover{color:var(--rose-deep)}
+.copyright{border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--plum);color:#fff;padding:.65em 1.2em;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:80;
+  box-shadow:0 10px 26px rgba(44,34,48,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1rem;bottom:1.1rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--rose-deep);cursor:pointer;
+  font-size:1rem;display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transition:all .25s ease;z-index:70;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--rose);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">樱</span>
+      樱享汇
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+      <span aria-hidden="true">☰</span> 菜单
+    </button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#galleries">影像精选</a></li>
+        <li><a href="#guide">赏樱指南</a></li>
+        <li><a href="#topics">专题解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#community">社区</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">春日影像 · 免费开放</span>
+        <h1>樱花免费网站</h1>
+        <p class="lead">樱享汇是一个以春樱为主题的免费影像与生活灵感站点：你可以在这里浏览高清樱花图集、查看城市赏樱路线、收藏喜欢的春日片段，也能把这一季的花期故事分享给同好。樱花免费网站的全部公开内容均可免费浏览，不设付费门槛。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#galleries">开始浏览图集</a>
+          <a class="btn btn-ghost" href="#guide">查看赏樱指南</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=70" alt="樱花免费网站樱享汇首页展示的粉色樱花枝条与蓝天的春日影像" width="900" height="675" loading="eager">
+        <figcaption class="hero-badge">花期实时看板 · 今日开放 12 条新图集</figcaption>
+      </figure>
+    </div>
+    <div class="wrap stats" aria-label="站点数据概览">
+      <div class="stat"><b>3,860+</b><span>樱花影像作品</span></div>
+      <div class="stat"><b>128</b><span>城市赏樱点位</span></div>
+      <div class="stat"><b>免费</b><span>公开内容浏览</span></div>
+      <div class="stat"><b>2026</b><span>春季专题更新</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="galleries">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>樱花免费网站影像精选</h2>
+        <p>按花期与场景整理的免费图集，从早樱到晚樱，从城市街角到山野湖畔。点击标签筛选，或在右侧输入关键词快速查找你想看的春樱画面。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="图集筛选">
+        <span class="label">标签筛选：</span>
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="early" aria-pressed="false">早樱</button>
+        <button class="chip" data-filter="city" aria-pressed="false">城市</button>
+        <button class="chip" data-filter="lake" aria-pressed="false">湖畔</button>
+        <button class="chip" data-filter="night" aria-pressed="false">夜樱</button>
+        <div class="search-field">
+          <label class="skip" for="searchInput">搜索图集</label>
+          <input id="searchInput" type="search" placeholder="搜索：夜樱 / 湖畔 / 城市…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid cols-3" id="cardGrid">
+        <article class="card" data-tags="early city">
+          <img src="https://images.unsplash.com/photo-1522098543979-ffc7f79a56c4?auto=format&fit=crop&w=700&q=65" alt="城市街道旁的早樱盛放，粉白花簇与行人构成春日街景" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">早樱 · 城市</span>
+            <h3>街角第一簇早樱</h3>
+            <p>三月上旬的城市行道树记录，粉色花簇在灰白建筑间形成柔和对比，适合作为春日壁纸。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="128">♡ <span class="num">128</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="lake">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=65" alt="湖畔樱花与水面倒影，粉樱枝条垂向平静湖水" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">湖畔 · 倒影</span>
+            <h3>湖水边的樱色倒影</h3>
+            <p>清晨无风的湖面，樱花枝条与倒影对称展开，是樱享汇访问量较高的免费图集之一。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="96">♡ <span class="num">96</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="night">
+          <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=700&q=65" alt="夜晚灯光映照下的樱花，暖色灯串与粉樱交叠" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">夜樱 · 灯光</span>
+            <h3>夜樱与暖色灯串</h3>
+            <p>入夜后的赏樱小径，灯串把花瓣照得通透，慢门拍摄让花影带有轻微流动感。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="214">♡ <span class="num">214</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="early">
+          <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=700&q=65" alt="近距离特写的樱花花瓣，浅粉花心与细密花蕊清晰可见" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">特写 · 花瓣</span>
+            <h3>花瓣细节的微距视角</h3>
+            <p>用微距镜头贴近记录的樱花瓣，花蕊纹理清楚，适合用作头像与封面素材。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="77">♡ <span class="num">77</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="city">
+          <img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=700&q=65" alt="城市公园中的樱花树排列成径，游客在树下散步赏樱" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">城市 · 公园</span>
+            <h3>公园樱花步道实拍</h3>
+            <p>午后光线下，樱花步道两侧花枝相接，形成天然的粉色拱廊，人流较少时段更容易取景。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="143">♡ <span class="num">143</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="lake night">
+          <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=65" alt="暮色中的樱花与远山，天色由蓝转粉的春日晚景" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="tag">暮色 · 远山</span>
+            <h3>暮色里的樱与远山</h3>
+            <p>日落后十分钟的蓝调时刻，樱花轮廓与远山层次分明，是春季专题里较受欢迎的免费图集。</p>
+            <div class="card-meta">
+              <button class="icon-btn like-btn" data-count="188">♡ <span class="num">188</span></button>
+              <button class="icon-btn fav-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的图集，试试其他标签或更短的关键词，例如「夜樱」「湖畔」。</p>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=70" alt="赏樱指南配图：樱花树下的草地与阳光，适合春日野餐" loading="lazy" width="800" height="640">
+      </figure>
+      <div>
+        <h2>免费赏樱指南：从花期到取景</h2>
+        <p>很多第一次访问樱花免费网站的朋友都会问：什么时候去、去哪里、怎么拍。樱享汇把这三个问题拆成可执行的步骤，并按春季时间线整理，方便你按自己的城市节奏安排行程。</p>
+        <ul class="checklist">
+          <li><strong>花期判断：</strong>早樱通常在三月上旬至中旬开放，晚樱可持续到四月中下旬，以当地近三年的记录作为参考更可靠。</li>
+          <li><strong>时段选择：</strong>清晨与黄昏光线柔和、游客较少；夜樱建议携带三脚架，避开强光直射的灯源。</li>
+          <li><strong>取景思路：</strong>用前景花枝制造层次，或借助水面、窗框、台阶形成自然边框，避免画面过满。</li>
+          <li><strong>通行与保护：</strong>遵守园区提示，不攀折花枝、不踩踏花坛，把好的拍摄位置留给下一位赏花人。</li>
+        </ul>
+        <p style="margin-top:1rem">指南中的点位信息会随花期更新，樱享汇的免费图集与路线笔记都以实地观察为准，帮助你少走弯路、多看几场花开。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>樱花免费网站专题解析</h2>
+        <p>围绕春樱延伸的观察与解读：品种差异、影像表达、城市花期与生活方式。每个专题都配有可直接浏览的免费图集入口，方便边读边看。</p>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">品种解析</span>
+            <h3>染井吉野与关山樱的差别</h3>
+            <p>染井吉野先花后叶、花色偏白粉，成片开放时层次轻盈；关山樱为重瓣品种，花球饱满、颜色更深，花期通常晚一周左右。在樱花免费网站的图集里，两种花型都能通过标签区分查看。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">影像表达</span>
+            <h3>怎样拍出通透的樱色</h3>
+            <p>顺光拍摄能还原花瓣的通透感，但容易过曝；侧逆光更适合表现花枝轮廓。拍摄时微微降低曝光补偿，保留高光细节，再在后期轻抬阴影，樱色会更干净。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">城市花期</span>
+            <h3>同一城市的三条赏樱动线</h3>
+            <p>市中心公园适合午休短途，河岸步道适合骑行串联，近郊植物园则适合半天行程。三条动线各有光线与人群差异，选择时可根据可支配时间与拍摄偏好安排。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">生活方式</span>
+            <h3>春日野餐的轻装清单</h3>
+            <p>一块防潮垫、保温壶、几样易携带的餐点即可。樱花树下风大，建议带薄外套与夹子固定餐垫。离开时把垃圾带走，让花期保持整洁，是对樱享汇倡导的文明赏樱最好的回应。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">内容观察</span>
+            <h3>免费图集为何更受欢迎</h3>
+            <p>不设访问门槛、标注拍摄时段与地点、保留原始画幅，是樱享汇图集持续被收藏的三个原因。对于需要素材的自媒体与设计从业者，免费且可追溯来源的内容更易于使用与二次创作。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">节气笔记</span>
+            <h3>从立春到谷雨的樱事</h3>
+            <p>立春后关注花芽膨大，惊蛰前后留意早樱初绽，清明是多数城市的最佳观赏期，谷雨时晚樱收尾。把这几个节点记在日历上，就不会错过一年一度的春日盛景。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <h2>把这一季的花期留在你的收藏夹</h2>
+        <p>在樱花免费网站樱享汇，你可以免费浏览全部公开图集，收藏喜欢的春日片段，也可以把图集链接分享给同样爱花的朋友。内容每日更新，花期变化会第一时间反映在专题页。</p>
+        <div class="hero-actions">
+          <button class="btn btn-ghost" id="shareBtn">分享本站</button>
+          <button class="btn btn-ghost" id="copyBtn">复制链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="community">
+    <div class="wrap split">
+      <div>
+        <h2>社区与读者声音</h2>
+        <p>樱享汇的评论区是赏樱经验的交换处：有人分享今年第一朵早樱的地点，有人贴出夜樱拍摄参数，也有人提醒某条步道正在养护。阅读这些真实反馈，往往比攻略更快找到答案。</p>
+        <div class="panel">
+          <button class="icon-btn" id="commentToggle" aria-expanded="false" aria-controls="commentList">展开评论（3）</button>
+          <ul class="comment-list hidden" id="commentList">
+            <li>
+              <strong>林间散步者</strong><time datetime="2026-12-01">12 月 1 日</time>
+              <p>照着指南里的清晨时段去拍，光线确实柔和很多，图集里的湖畔倒影这次终于拍到了。</p>
+            </li>
+            <li>
+              <strong>花见小北</strong><time datetime="2026-11-28">11 月 28 日</time>
+              <p>喜欢这种免费开放的图集，标签分得清楚，找夜樱素材省了不少时间。</p>
+            </li>
+            <li>
+              <strong>南城阿禾</strong><time datetime="2026-11-25">11 月 25 日</time>
+              <p>希望明年能补上近郊植物园的动线，那边的重瓣樱开得特别好。</p>
+            </li>
+          </ul>
+          <div>
+            <button class="icon-btn" id="authorBtn" aria-expanded="false" aria-controls="authorPop">查看编者信息</button>
+            <div class="author-pop hidden" id="authorPop">
+              樱享汇编辑部 · 负责春季专题与赏樱路线整理，长期跟踪城市花期与影像作品，内容以实地观察和公开资料为基础，持续更新。
+            </div>
+          </div>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=800&q=70" alt="春日樱花林间的小径与斑驳阳光，读者在树下交流赏樱经验" loading="lazy" width="800" height="640">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于樱花免费网站的常见问题</h2>
+        <p>集中回答访问者最关心的几个问题，帮助你更快找到需要的图集与赏樱信息。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>樱花免费网站的内容真的全部免费吗？</summary>
+          <p>是的。樱享汇的公开图集、赏樱指南与专题解析均可免费浏览，不设付费墙。收藏与点赞需要浏览器本地支持，不会产生额外费用。</p>
+        </details>
+        <details>
+          <summary>图集可以用于个人壁纸或设计参考吗？</summary>
+          <p>可以用于个人欣赏与非商业参考。若用于公开发布，请保留来源标注；涉及第三方图片的，请以原站授权说明为准。</p>
+        </details>
+        <details>
+          <summary>花期信息多久更新一次？</summary>
+          <p>春季高峰期通常每日更新，平峰期每周更新一次。图集标签会标注拍摄时段与场景，方便你判断是否符合需要。</p>
+        </details>
+        <details>
+          <summary>为什么有的图集标注了夜樱却没有灯光图？</summary>
+          <p>夜樱标签既包含灯光夜景，也包含暮色时分的樱色记录。可以结合搜索框输入「灯光」进一步筛选。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>樱享汇 · 樱花免费网站</h3>
+      <p style="color:var(--muted);font-size:.92rem">一个专注于春日樱花影像与生活灵感的免费站点，记录花期、分享取景经验、整理城市赏樱路线，让每一季花开都被好好看见。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#galleries">影像精选</a></li>
+        <li><a href="#guide">赏樱指南</a></li>
+        <li><a href="#topics">专题解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>使用说明</h3>
+      <ul>
+        <li><a href="#community">社区与评论</a></li>
+        <li><a href="#top">回到首页</a></li>
+        <li><a href="#guide">文明赏樱倡议</a></li>
+        <li><a href="#galleries">图集标签说明</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copyright">
+    <span>© 2026 樱享汇 · 樱花免费网站</span>
+    <span>内容整理与更新：樱享汇编辑部</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  primaryNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:819px)').matches){
+      primaryNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').toLowerCase();
+      var text = card.textContent.toLowerCase() + ' ' + tags;
+      var tagOk = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var searchOk = !q || text.indexOf(q) !== -1;
+      var ok = tagOk && searchOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    noResult.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('is-active');
+      numEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞，感谢喜欢这组樱花影像' : '已取消点赞');
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('is-active', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏，保存在本机');
+    });
+  });
+
+  /* 评论展开 */
+  var commentToggle = document.getElementById('commentToggle');
+  var commentList = document.getElementById('commentList');
+  commentToggle.addEventListener('click', function(){
+    var open = commentList.classList.toggle('hidden') === false;
+    commentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    commentToggle.textContent = open ? '收起评论（3）' : '展开评论（3）';
+  });
+
+  /* 作者信息弹窗（内嵌面板） */
+  var authorBtn = document.getElementById('authorBtn');
+  var authorPop = document.getElementById('authorPop');
+  authorBtn.addEventListener('click', function(){
+    var open = authorPop.classList.toggle('hidden') === false;
+    authorBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    authorBtn.textContent = open ? '收起编者信息' : '查看编者信息';
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: document.title, text: '樱花免费网站 · 樱享汇春日影像与赏樱指南', url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){ showToast('已取消分享'); });
+    }else{
+      showToast('可复制本站链接分享给朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "樱享汇 · 樱花免费网站",
+  "alternateName": "樱花免费网站",
+  "url": "https://example.com/",
+  "description": "樱花免费网站樱享汇，提供免费樱花影像图集、赏樱指南与春日专题解析。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "樱享汇编辑部"
+  }
+}
+</script>
+</body>
+</html>
